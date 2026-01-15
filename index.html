@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aluno - Online Education & Learning</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    /* Provided CSS Variables and Base Styles */
+    :root {
+        --fontSize: 16px;
+        --transition: .5s;
+        --bodyColor: #63667D;
+        --darkColor: #000000;
+        --whiteColor: #ffffff;
+        --blackColor: #131F34;
+        --primaryColor: #1C43FE;
+        --secondaryColor: #FE3F10;
+        --paragraphColor: #4B5563;
+        --mainFontFamily: "Manrope", sans-serif;
+        --paragraphFontFamily: "Inter", sans-serif;
+        --tealColor: #40c6a3; /* Specific Aluno Teal from video */
+    }
+
+    @font-face {
+        font-family: 'Inter';
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url(https://fonts.gstatic.com/s/inter/v20/UcCo3FwrK3iLTcviYwY.woff2) format('woff2');
+    }
+    @font-face {
+        font-family: 'Manrope';
+        font-style: normal;
+        font-weight: 200 800;
+        font-display: swap;
+        src: url(https://fonts.gstatic.com/s/manrope/v20/xn7gYHE41ni1AdIRggexSg.woff2) format('woff2');
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: var(--mainFontFamily);
+        font-size: var(--fontSize);
+        color: var(--bodyColor);
+        background-color: #ffffff;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    p {
+        margin-bottom: 15px;
+        line-height: 1.7;
+        color: var(--paragraphColor);
+        font-family: var(--paragraphFontFamily);
+        font-size: 15px;
+    }
+
+    .h1,.h2,.h3,.h4,.h5,.h6,h1,h2,h3,h4,h5,h6 {
+        color: var(--blackColor);
+        font-weight: 600;
+        font-family: var(--mainFontFamily);
+    }
+
+    /* Aluno Specific Components from provided text */
+    .default-btn {
+        display: inline-flex;
+        gap: 12px;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--primaryColor);
+        color: var(--whiteColor);
+        font-weight: 600;
+        padding: 16px 30px;
+        border-radius: 5px;
+        position: relative;
+        overflow: hidden;
+        z-index: 0;
+        transition: var(--transition);
+        font-size: 15px;
+        border: none;
+    }
+
+    .default-btn:after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -75%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(120deg,transparent,rgba(255,255,255,.4),transparent);
+        transform: skew(-25deg);
+        transition: .75s;
+        z-index: 1;
+    }
+
+    .default-btn:hover:after {
+        left: 125%;
+    }
+
+    .default-btn:hover {
+        background-color: var(--blackColor);
+        color: var(--whiteColor);
+    }
+
+    .default-btn.teal-btn {
+        background-color: var(--tealColor);
+    }
+
+    .auth-box {
+        padding: 60px;
+        background: #ffffff;
+        border: 1px solid #eeeeee;
+        border-radius: 5px;
+        height: 100%;
+    }
+
+    .auth-box h1, .auth-box h2 {
+        font-size: 38px;
+        margin-bottom: 10px;
+    }
+
+    .auth-box p.italic-text {
+        font-size: 14px;
+        color: #63667D;
+        font-style: italic;
+        margin-bottom: 40px;
+        font-family: var(--paragraphFontFamily);
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: 700;
+        color: var(--blackColor);
+        margin-bottom: 12px;
+        font-size: 15px;
+    }
+
+    .form-control-aluno {
+        height: 55px;
+        width: 100%;
+        background-color: #ffffff;
+        border: 1px solid #eeeeee;
+        border-radius: 5px;
+        padding: 0 20px;
+        font-size: 14px;
+        color: var(--blackColor);
+        transition: var(--transition);
+    }
+
+    .form-control-aluno:focus {
+        border-color: var(--primaryColor);
+        outline: none;
+    }
+
+    .form-check-input-aluno {
+        width: 18px;
+        height: 18px;
+        border-radius: 3px;
+        border: 1px solid #eeeeee;
+        cursor: pointer;
+    }
+
+    .link-aluno {
+        color: var(--primaryColor);
+        font-weight: 700;
+        transition: var(--transition);
+    }
+
+    .link-aluno:hover {
+        text-decoration: underline;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #bbb; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "react/": "https://esm.sh/react@^19.2.3/",
+      "react": "https://esm.sh/react@^19.2.3",
+      "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+      "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+</body>
+</html>
